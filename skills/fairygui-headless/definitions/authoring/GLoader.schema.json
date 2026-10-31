@@ -9,6 +9,12 @@
         "null"
       ]
     },
+    "group": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "filter": {
       "type": [
         "string",

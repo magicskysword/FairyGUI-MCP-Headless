@@ -31,6 +31,66 @@ async function fixture(options: { now?: () => number; failWrite?: boolean } = {}
   return { directory, assets, transactions, registry, projectId, service, target };
 }
 
+const localIdentityXml = '<component size="351,60" mask="n6_nkiv"><displayList><loader id="n1_nkiv" name="bg" xy="0,0" size="351,60" group="n7_nkiv"><relation target="n6_nkiv" sidePair="width-width"/></loader><graph id="n6_nkiv" name="light" xy="0,0" size="351,60"/><group id="n7_nkiv" name="camp_flag" xy="0,0" size="351,60" advanced="true"/></displayList><transition name="show"><item type="Rotation" target="n1_nkiv" time="0"/></transition></component>';
+
+test("native updates and creates preserve component-local source IDs across repeated writes", async () => {
+  const f = await fixture();
+  for (const name of ["Panel", "Other"]) await writeFile(path.join(f.assets, `${name}.xml`), localIdentityXml);
+  const applied = await f.service.execute({ action: "apply", projectId: f.projectId, requestId: "local-identities", operations: [
+    { op: "update", target: { ...f.target, nodeId: "n1_nkiv" }, props: { width: 362 } },
+    { op: "update", target: { ...f.target, componentId: "other", nodeId: "n1_nkiv" }, props: { height: 56 } },
+    { op: "create", target: { kind: "node", packageId: "package1", componentId: "panel" }, type: "GGraph", props: { name: "focus" }, clientRef: "focus" }
+  ] });
+  assert.ok(applied.ok, JSON.stringify(applied));
+  assert.match(applied.data.clientRefs.focus!.nodeId!, /^n\d+$/);
+  assert.ok((await f.registry.close(f.projectId)).ok);
+  const reopened = await f.registry.open(f.directory);
+  assert.ok(reopened.ok, JSON.stringify(reopened));
+  const updated = await f.service.execute({ action: "apply", projectId: reopened.data.projectId, requestId: "local-identities-again", operations: [
+    { op: "update", target: { ...f.target, nodeId: "n1_nkiv" }, props: { height: 56 } }
+  ] });
+  assert.ok(updated.ok, JSON.stringify(updated));
+  for (const name of ["Panel", "Other"]) {
+    const xml = await readFile(path.join(f.assets, `${name}.xml`), "utf8");
+    for (const id of ["n1_nkiv", "n6_nkiv", "n7_nkiv"]) assert.match(xml, new RegExp(`id="${id}"`));
+    assert.match(xml, /group="n7_nkiv"/);
+    assert.match(xml, /mask="n6_nkiv"/);
+    assert.match(xml, /target="n1_nkiv"/);
+    assert.match(xml, /target="n6_nkiv"/);
+  }
+});
+
+test("XML plans retain local IDs from qualified labels through commit and subsequent edits", async () => {
+  const f = await fixture();
+  const file = path.join(f.assets, "Panel.xml");
+  await writeFile(file, localIdentityXml);
+  let replacement = localIdentityXml.replace('351,60', '362,56');
+  for (const id of ["n1_nkiv", "n6_nkiv", "n7_nkiv"]) replacement = replacement.replaceAll(id, `panel_${id}`);
+  replacement = replacement.replace('</displayList>', '<graph id="panel_n12_wu83" name="focus"/></displayList>');
+  const target = { kind: "component" as const, packageId: "package1", componentId: "panel" };
+  const planned = await f.service.execute({ action: "plan", projectId: f.projectId, operations: [
+    { op: "xml", action: "replace", target, xml: replacement }
+  ] });
+  assert.ok(planned.ok, JSON.stringify(planned));
+  assert.equal(await readFile(file, "utf8"), localIdentityXml);
+  assert.equal(planned.data.clientRefs.panel_n1_nkiv!.nodeId, "n1_nkiv");
+  assert.match(planned.data.clientRefs.panel_n12_wu83!.nodeId!, /^n\d+$/);
+  const committed = await f.service.execute({ action: "commit", projectId: f.projectId, requestId: "qualified-identities", planId: planned.data.planId });
+  assert.ok(committed.ok, JSON.stringify(committed));
+  const updated = await f.service.execute({ action: "apply", projectId: f.projectId, requestId: "qualified-identities-again", operations: [
+    { op: "update", target: { ...f.target, nodeId: "n1_nkiv" }, props: { width: 362 } },
+    { op: "xml", action: "attributes", target: { ...f.target, nodeId: "n6_nkiv" }, attributes: { size: "362,56" } }
+  ] });
+  assert.ok(updated.ok, JSON.stringify(updated));
+  const xml = await readFile(file, "utf8");
+  assert.match(xml, /id="n1_nkiv"/);
+  assert.match(xml, /group="n7_nkiv"/);
+  assert.match(xml, /mask="n6_nkiv"/);
+  assert.match(xml, /target="n1_nkiv"/);
+  assert.match(xml, /target="n6_nkiv"/);
+  assert.match(xml, /size="362,56"/);
+});
+
 test("native edits reject fractional geometry before committing any source", async () => {
   const f = await fixture();
   const before = await readFile(path.join(f.assets, "Panel.xml"));

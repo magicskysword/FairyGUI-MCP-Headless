@@ -9,6 +9,31 @@
         "null"
       ]
     },
+    "homePageType": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "default",
+        "specific",
+        "branch",
+        "variable",
+        null
+      ]
+    },
+    "homePage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "exported": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
     "autoRadioGroupDepth": {
       "type": [
         "boolean",

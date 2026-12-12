@@ -81,77 +81,9 @@
         "null"
       ]
     },
-    "minWidth": {
-      "type": [
-        "integer",
-        "null"
-      ],
-      "minimum": 0,
-      "maximum": 2147483647,
-      "description": "Integer logical pixels (signed 32-bit)."
-    },
-    "maxWidth": {
-      "type": [
-        "integer",
-        "null"
-      ],
-      "minimum": 0,
-      "maximum": 2147483647,
-      "description": "Integer logical pixels (signed 32-bit)."
-    },
-    "minHeight": {
-      "type": [
-        "integer",
-        "null"
-      ],
-      "minimum": 0,
-      "maximum": 2147483647,
-      "description": "Integer logical pixels (signed 32-bit)."
-    },
-    "maxHeight": {
-      "type": [
-        "integer",
-        "null"
-      ],
-      "minimum": 0,
-      "maximum": 2147483647,
-      "description": "Integer logical pixels (signed 32-bit)."
-    },
     "aspect": {
       "type": [
         "boolean",
-        "null"
-      ]
-    },
-    "pivotX": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "description": "Normalized pivot coordinate."
-    },
-    "pivotY": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "description": "Normalized pivot coordinate."
-    },
-    "pivotAsAnchor": {
-      "type": [
-        "boolean",
-        "null"
-      ]
-    },
-    "scaleX": {
-      "type": [
-        "number",
-        "null"
-      ]
-    },
-    "scaleY": {
-      "type": [
-        "number",
         "null"
       ]
     },
@@ -213,18 +145,6 @@
       ]
     },
     "packageId": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "filter": {
-      "type": [
-        "string",
-        "null"
-      ]
-    },
-    "filterData": {
       "type": [
         "string",
         "null"
@@ -368,6 +288,18 @@
         "null"
       ]
     },
+    "instancePopupDirection": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "enum": [
+        0,
+        1,
+        2,
+        null
+      ]
+    },
     "instanceValue": {
       "type": [
         "number",
@@ -401,6 +333,98 @@
     "margin": {
       "type": [
         "array",
+        "null"
+      ]
+    },
+    "pivotX": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Normalized pivot coordinate."
+    },
+    "pivotY": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Normalized pivot coordinate."
+    },
+    "pivotAsAnchor": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "scaleX": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "scaleY": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "minWidth": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "Integer logical pixels (signed 32-bit)."
+    },
+    "maxWidth": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "Integer logical pixels (signed 32-bit)."
+    },
+    "minHeight": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "Integer logical pixels (signed 32-bit)."
+    },
+    "maxHeight": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 2147483647,
+      "description": "Integer logical pixels (signed 32-bit)."
+    },
+    "blend": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "blendMode": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "filter": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "filterData": {
+      "type": [
+        "string",
         "null"
       ]
     },

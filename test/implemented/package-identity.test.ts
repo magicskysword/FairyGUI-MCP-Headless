@@ -103,7 +103,7 @@ function hardCodedBackslashPathArguments(
 
 test("package identity and executable contract remain stable", () => {
   assert.equal(manifest.name, "@magicskysword/fairygui-mcp-headless");
-  assert.equal(manifest.version, "0.2.3");
+  assert.equal(manifest.version, "0.3.0");
   assert.equal(PACKAGE_NAME, manifest.name);
   assert.equal(PACKAGE_VERSION, manifest.version);
   assert.equal(SERVER_NAME, "fairygui-mcp-headless");

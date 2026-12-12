@@ -3,7 +3,7 @@
     "@magicskysword/openfairygui-core": "0.3.3",
     "@magicskysword/openfairygui-functions": "0.3.3",
     "@magicskysword/fairygui-dom": "1.2.0",
-    "@magicskysword/fairygui-mcp-headless": "0.2.3"
+    "@magicskysword/fairygui-mcp-headless": "0.3.0"
   },
   "authoring": [
     {

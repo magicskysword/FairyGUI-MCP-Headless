@@ -1,6 +1,6 @@
 {
   "name": "@magicskysword/fairygui-mcp-headless",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Headless FairyGUI authoring MCP server for AI agents",
   "type": "module",
   "license": "MIT",

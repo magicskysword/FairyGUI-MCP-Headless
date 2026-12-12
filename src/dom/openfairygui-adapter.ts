@@ -100,10 +100,6 @@ function styleFor(owner: GetterOwner): FairyDomStyle {
     ["top", "getY"],
     ["width", "getWidth"],
     ["height", "getHeight"],
-    ["minWidth", "getMinWidth"],
-    ["maxWidth", "getMaxWidth"],
-    ["minHeight", "getMinHeight"],
-    ["maxHeight", "getMaxHeight"],
     ["opacity", "getAlpha"],
     ["rotation", "getRotation"],
     ["scaleX", "getScaleX"],
@@ -116,6 +112,16 @@ function styleFor(owner: GetterOwner): FairyDomStyle {
   for (const [field, method] of numbers) {
     const value = numberGetter(owner, method);
     if (value !== undefined) style[field] = value;
+  }
+  const limits = [
+    ["minWidth", "getMinWidth"],
+    ["maxWidth", "getMaxWidth"],
+    ["minHeight", "getMinHeight"],
+    ["maxHeight", "getMaxHeight"]
+  ] as const;
+  for (const [field, method] of limits) {
+    const value = numberGetter(owner, method);
+    if (value !== undefined && value > 0) style[field] = value;
   }
   const booleans = [
     ["pivotAsAnchor", "getPivotAsAnchor"],

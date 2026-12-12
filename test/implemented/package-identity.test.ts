@@ -4,6 +4,7 @@ import { test } from "node:test";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
+import { resolveUnityCorpus } from "../corpus/unity-project.js";
 import {
   PACKAGE_NAME,
   PACKAGE_VERSION,
@@ -195,6 +196,11 @@ test("source and runtime dependencies avoid Windows-only assumptions", async () 
 });
 
 test("package exposes a non-gating FairyGUI-unity performance baseline", async () => {
+  for (const input of [undefined, "  ", fileURLToPath(new URL(
+    "../../skills/fairygui-headless/examples/project/", import.meta.url
+  ))]) {
+    await assert.rejects(resolveUnityCorpus(input), /FAIRYGUI_UNITY_PROJECT/);
+  }
   assert.equal(
     manifest.scripts["benchmark:corpus"],
     "node --import tsx scripts/performance-baseline.ts"

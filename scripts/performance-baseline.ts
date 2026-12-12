@@ -20,6 +20,7 @@ import { ProjectRegistry } from "../src/project/project-registry.js";
 import { QueryService } from "../src/query/query-service.js";
 import { RenderService } from "../src/render/render-service.js";
 import { FileTransactionManager } from "../src/write/file-transaction.js";
+import { resolveUnityCorpus } from "../test/corpus/unity-project.js";
 
 interface ComponentItem {
   packageId: string;
@@ -150,16 +151,7 @@ async function findWritableTextComponent(
   throw new Error("FairyGUI-unity 语料中没有可用于基础 patch 的文本节点");
 }
 
-const projectDirectory = path.resolve(
-  process.env.FAIRYGUI_UNITY_PROJECT
-    ?? path.join(
-      import.meta.dirname,
-      "..",
-      "..",
-      "FairyGUI-unity",
-      "UIProject"
-    )
-);
+const projectDirectory = await resolveUnityCorpus(process.env.FAIRYGUI_UNITY_PROJECT);
 const iterations = Math.max(
   5,
   Number.parseInt(process.env.FAIRYGUI_BENCHMARK_ITERATIONS ?? "10", 10)
@@ -305,7 +297,7 @@ try {
       cpu: os.cpus()[0]?.model ?? "unknown"
     },
     corpus: {
-      projectDirectory,
+      project: "FairyGUI-Unity-Examples.fairy",
       packageCount: 30,
       componentCount: components.length,
       target: {

@@ -1,15 +1,19 @@
 # FairyGUI-unity 性能基线
 
-本文件记录软性能预算，不作为提交硬门禁。通过以下命令在固定
-`FairyGUI-unity/UIProject` 语料上重新采样：
+本文件记录软性能预算。运行语料检查和性能基准前，请将环境变量
+`FAIRYGUI_UNITY_PROJECT` 设为官方 FairyGUI-unity 示例的 `UIProject` 目录。
+目录中的工程文件为 `FairyGUI-Unity-Examples.fairy`。
 
 ```sh
+pnpm test:corpus
 pnpm benchmark:corpus
 ```
 
-基准脚本只读取原始语料；基础 patch 在临时副本上执行，并比较运行前后的
-源文件摘要。可用 `FAIRYGUI_UNITY_PROJECT` 指定其他语料路径，用
-`FAIRYGUI_BENCHMARK_ITERATIONS` 调整热态采样次数。
+基准脚本以只读方式打开原始语料，在临时副本上执行基础 patch，并比较运行前后的
+源文件摘要。可用 `FAIRYGUI_BENCHMARK_ITERATIONS` 调整热态采样次数。
+
+`pnpm benchmark:native` 直接使用随包提供的示例工程，运行 Gallery 和 Row 的原生预览验收。
+报告和预览帧保存在 `.test-results/` 下的独立目录中。
 
 ## 2026-07-24 Windows 基线
 

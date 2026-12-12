@@ -12,6 +12,7 @@ import { ProjectRegistry } from "../../src/project/project-registry.js";
 import { QueryService } from "../../src/query/query-service.js";
 import { RenderService } from "../../src/render/render-service.js";
 import { ValidationService } from "../../src/validation/validation-service.js";
+import { resolveUnityCorpus } from "./unity-project.js";
 
 interface PackageItem {
   packageId: string;
@@ -84,17 +85,7 @@ async function renderSingle(
   return result;
 }
 
-const projectDirectory = path.resolve(
-  process.env.FAIRYGUI_UNITY_PROJECT
-    ?? path.join(
-      import.meta.dirname,
-      "..",
-      "..",
-      "..",
-      "FairyGUI-unity",
-      "UIProject"
-    )
-);
+const projectDirectory = await resolveUnityCorpus(process.env.FAIRYGUI_UNITY_PROJECT);
 const beforeDigest = await sourceDigest(projectDirectory);
 const startedAt = performance.now();
 const registry = new ProjectRegistry();
@@ -215,7 +206,7 @@ try {
   assert.equal(afterDigest, beforeDigest, "M1 只读闭环修改了工程源文件");
 
   process.stdout.write(`${JSON.stringify({
-    projectDirectory,
+    project: "FairyGUI-Unity-Examples.fairy",
     packageCount: packagePage.total,
     componentCount: componentPage.total,
     projectedComponentCount: representatives.length,

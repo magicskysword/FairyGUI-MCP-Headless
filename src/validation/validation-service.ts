@@ -26,6 +26,7 @@ import {
   publish,
   type PublishFileSystem
 } from "@magicskysword/openfairygui-functions";
+import { loadSharpRasterBackend } from "@magicskysword/openfairygui-functions/node";
 import type {
   ValidationData,
   ValidationDiagnosticCounts,
@@ -585,8 +586,13 @@ export class ValidationService {
       path.join(this.temporaryRoot, "publish-")
     );
     try {
+      const encoder = await loadSharpRasterBackend();
+      if (!encoder) {
+        throw new Error("Sharp raster backend is unavailable.");
+      }
       await document.transform(publish({
         output: temporaryDirectory,
+        encoder,
         packages: freshScope.data.packages.map((pkg) => pkg.getName()),
         basePath: path.join(status.data.projectDirectory, "assets"),
         fs: publishFileSystem(),

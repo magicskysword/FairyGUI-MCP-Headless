@@ -10,6 +10,7 @@ import {
 import os from "node:os";
 import path from "node:path";
 import { afterEach, test } from "node:test";
+import sharp from "sharp";
 import { ValidateInputSchema } from "../../src/contracts/tools.js";
 import { ProjectRegistry } from "../../src/project/project-registry.js";
 import { ValidationService } from "../../src/validation/validation-service.js";
@@ -37,6 +38,9 @@ async function createProject(options: {
   temporaryDirectories.push(directory);
   const packageDirectory = path.join(directory, "assets", "Demo");
   await mkdir(packageDirectory, { recursive: true });
+  await sharp({
+    create: { width: 16, height: 16, channels: 4, background: "#4477CC" }
+  }).png().toFile(path.join(packageDirectory, "hero.png"));
   await writeFile(
     path.join(directory, "Demo.fairy"),
     `<?xml version="1.0" encoding="utf-8"?>
